@@ -1,2 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path="/Chapter2"/>
+<Context path="/JDBC_Project">
+    <Resource name="jdbc/murach"
+              auth="Container"
+              type="javax.sql.DataSource"
+              driverClassName="org.postgresql.Driver"
+              url="jdbc:postgresql://localhost:5432/murach"
+              username="postgres"
+              password="Trung2006@"
+              maxTotal="100"
+              maxIdle="30"
+              maxWaitMillis="10000"
+              logAbandoned="true"
+              removeAbandonedOnBorrow="true"
+              removeAbandonedOnMaintenance="true"
+              removeAbandonedTimeout="60" />
+</Context>

@@ -2,15 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package email;
+package com.testapp.chapter2.email;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import business.User;
-import data.UserDB;
+import com.testapp.chapter2.business.User;
+import com.testapp.chapter2.dao.UserDB;
 
 /**
  *
@@ -23,8 +23,8 @@ public class EmailListServlet extends HttpServlet {
                           HttpServletResponse response)
                           throws ServletException, IOException {
 
-        String url = "/index.html";
-
+        String url = "/index.jsp";
+        String message = "";
         // get current action
         String action = request.getParameter("action");
         if (action == null) {
@@ -33,7 +33,7 @@ public class EmailListServlet extends HttpServlet {
 
         // perform action and set URL to appropriate page
         if (action.equals("join")) {
-            url = "/index.html";    // the "join" page
+            url = "/index.jsp";    // the "join" page
         }
         else if (action.equals("add")) {
             // get parameters from the request
@@ -43,11 +43,19 @@ public class EmailListServlet extends HttpServlet {
 
             // store data in User object and save User object in database
             User user = new User(firstName, lastName, email);
-            UserDB.insert(user);
+            if (UserDB.emailExists(user.getEmail())) {
+                url = "/index.jsp";
+                message = "This email address already exists.<br>" +
+                        "Please enter another email address.";
+            } else {
+                message = "";
+                url = "/thanks.jsp";
+                UserDB.insert(user);
+            }
 
             // set User object in request object and set URL
             request.setAttribute("user", user);
-            url = "/thanks.jsp";   // the "thanks" page
+            request.setAttribute("message", message);
         }
 
         // forward request and response objects to specified URL

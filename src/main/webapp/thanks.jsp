@@ -24,7 +24,7 @@
         <label>Last Name:</label>
         <span>${user.lastName}</span><br>
 
-        <p>To enter another email address, click on the Back 
+        <p>To enter another email address, click on the Back
         button in your browser or the Return button shown 
         below.</p>
 

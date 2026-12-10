@@ -13,7 +13,7 @@
     <!-- Declare Servlet -->
     <servlet>
         <servlet-name>EmailListServlet</servlet-name>
-        <servlet-class>email.EmailListServlet</servlet-class>
+        <servlet-class>com.testapp.chapter2.email.EmailListServlet</servlet-class>
     </servlet>
 
     <!-- Map URL to Servlet -->
