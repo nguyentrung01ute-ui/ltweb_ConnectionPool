@@ -1,9 +1,13 @@
 # Stage 1: Build file WAR bằng Maven và tải PostgreSQL JDBC driver
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
+
+# Dùng Google Maven Central mirror để tránh lỗi 429 Too Many Requests trên Render
+RUN mkdir -p /root/.m2 && printf '<settings><mirrors><mirror><id>google-maven-central</id><name>GCS Maven Central mirror</name><url>https://maven-central.storage-download.googleapis.com/maven2</url><mirrorOf>central</mirrorOf></mirror></mirrors></settings>' > /root/.m2/settings.xml
+
 COPY pom.xml .
 COPY src ./src
-RUN mvn clean package -DskipTests \
+RUN mvn package -DskipTests \
     && mvn dependency:copy -Dartifact=org.postgresql:postgresql:42.7.4 -DoutputDirectory=/app/lib
 
 # Stage 2: Chạy trên Apache Tomcat 10.1 (hỗ trợ Jakarta EE 10 / Servlet 6.0)
